@@ -55,6 +55,7 @@
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (!j || !j.success) return fail();
+          if (window.cwTrack) window.cwTrack('s');
           box.innerHTML = '<div class="cws-done" role="status"><p style="margin:0 0 6px"><b>Nearly there: check your inbox.</b></p>' +
             '<p style="margin:0">We\'ve sent an email to ' + em.replace(/[<>&"]/g, '') + '. Click <b>“Yes, send me the page”</b> in it and the fridge page is yours. ' +
             'If it isn\'t there in a few minutes, look in Spam or Promotions.</p>' + (showDirect ? '<p class="fine" style="margin-top:10px"><a href="/free-fridge-emergency-page.pdf" download>Download it now anyway (A4)</a></p>' : '') + '</div>';

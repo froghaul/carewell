@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found — Carewell Kits</title>
+<style>
+body{margin:0;background:#fdf6ec;color:#24323a;font:18px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:64px 20px}
+h1{font-family:"DM Serif Display",Georgia,serif;color:#1f6f78;font-weight:400;font-size:44px;line-height:1.1;margin:0 0 .4em}
+a{color:#1f6f78;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap" id="nf" hidden>
+<h1>Sorry, that page isn't here.</h1>
+<p>It may have moved. Try the <a href="/">home page</a>, the <a href="/fridge/">free fridge emergency page</a>, or <a href="/guides/">the guides for family carers</a>.</p>
+</div>
+<script>
+/* /t/... paths are tracking records made by /t.js (hidden, nothing to show). Anything else is a real "not found". */
+if (location.pathname.indexOf('/t/') !== 0) document.getElementById('nf').hidden = false;
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cf8fc31286004e2e8cccc2bdc8f813a1"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
