@@ -37,7 +37,7 @@
       '<input type="hidden" name="locale" value="en">' +
       '<button type="submit">Email me the page</button>' +
       '<p class="msg err" role="alert" hidden></p>' +
-      '<p class="fine">We\'ll email you the page, plus the odd short note for carers from Ben. Unsubscribe any time.</p>' +
+      '<p class="fine">We\'ll email you the page, plus the odd short note from Ben with tips for carers and offers for our paid kits and printed logbook. Unsubscribe any time.</p>' +
       (showDirect ? direct : '') +
       '</form>';
     var f = box.querySelector('form'), err = f.querySelector('.msg'), btn = f.querySelector('button');
