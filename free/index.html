@@ -54,9 +54,14 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:15px}
 <section class="why" style="background:#fdeee9;margin-top:24px">
   <h1 style="font-size:clamp(30px,6vw,46px);margin-top:0">You're in. Here's your fridge page.</h1>
   <p>Thanks for confirming your email. Print it, fill it in by hand, and stick it on the fridge where an ambulance crew will look first.</p>
-  <a class="btn" href="/free-fridge-emergency-page.pdf" download>Download (A4, Australia)</a>
-  <a class="btn ghost" href="/free-fridge-emergency-page-us.pdf" download>US Letter size</a>
-  <p style="color:var(--muted);font-size:15px;margin-top:16px">We'll also email you the link, so you can find it again. Now and then Ben will send a short note with tips for carers, and offers for our paid kits and printed logbook. Unsubscribe any time.</p>
+  <p id="pick" style="margin-bottom:6px"><b>Pick the page for where the person you care for lives:</b></p>
+  <div id="dl">
+  <p data-c="AU"><a class="btn" href="/free-fridge-emergency-page.pdf" download>Australia (A4, 000)</a></p>
+  <p data-c="US"><a class="btn" href="/free-fridge-emergency-page-us.pdf" download>United States (Letter, 911)</a></p>
+  <p data-c="XX"><a class="btn" href="/free-fridge-emergency-page-intl.pdf" download>Other countries (A4)</a> <a class="btn ghost" href="/free-fridge-emergency-page-intl-letter.pdf" download>Other countries (Letter)</a><br><span style="font-size:15px">Write your local emergency number on the line at the top.</span></p>
+  </div>
+  <p id="dlall" hidden><a href="#" style="color:var(--teal)">Show the pages for other countries</a></p>
+  <p style="color:var(--muted);font-size:15px;margin-top:16px">We'll also email you the link, so you can find it again. Now and then Ben will send a short note with tips for carers, and offers for our paid kits and printed logbook (posted in Australia only). Unsubscribe any time.</p>
 </section>
 <section class="why">
   <h2>Three things to put on it today</h2>
@@ -67,12 +72,24 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:15px}
 </section>
 <section class="why">
   <h2>Want the rest of it organised?</h2>
-  <p>The Family Carer Kit keeps medicines, run-out dates, appointments and a daily log in one file the whole family can share. Instant download, Google Sheets or Excel, 30-day money-back guarantee.</p>
+  <p>The Family Carer Kit keeps medicines, run-out dates, appointments and a daily log in one file the whole family can share. Instant download, Google Sheets or Excel, 30-day money-back guarantee. <span id="kitsize">Every kit comes in Australian (A4) and US (Letter) versions.</span></p>
   <a class="btn" href="/tools/#kits">See the kits</a>
   <a class="btn ghost" href="/guides/">Free guides</a>
 </section>
 <footer>Carewell Kits · <a href="mailto:hello@carewellkits.com" style="color:var(--teal)">hello@carewellkits.com</a> · An organiser, not medical advice.</footer>
 </div>
+<script>
+/* Show the page that matches the country chosen on the sign-up form (same device); otherwise all of them stay visible. */
+(function(){var c='';try{c=localStorage.getItem('cw_country')||''}catch(e){}
+if(!/^(AU|US|XX)$/.test(c))return;
+var all=document.querySelectorAll('#dl [data-c]'),more=document.getElementById('dlall'),pick=document.getElementById('pick');
+function show(k){for(var i=0;i<all.length;i++)all[i].hidden=!!k&&all[i].getAttribute('data-c')!==k;pick.hidden=!!k;more.hidden=!k}
+show(c);more.querySelector('a').addEventListener('click',function(e){e.preventDefault();show('')});
+var s=document.getElementById('kitsize');
+if(c==='AU')s.textContent='Use the Australian (A4) files in the kit.';
+if(c==='US')s.textContent='Use the US (Letter) files in the kit. Prices on our site are in Australian dollars.';
+})();
+</script>
 <script src="/t.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cf8fc31286004e2e8cccc2bdc8f813a1"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
