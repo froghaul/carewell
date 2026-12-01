@@ -16,14 +16,16 @@
     '.cws button[disabled]{opacity:.6;cursor:wait}' +
     '.cws .fine{font-size:.9rem;color:var(--muted,#5d6b72);margin:0}' +
     '.cws .fine a{color:var(--teal,#1f6f78)}' +
+    '.cws summary{cursor:pointer}' +
     '.cws .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
     '.cws .msg{border-radius:12px;padding:12px 14px;margin:0}' +
     '.cws .msg.err{background:#ffeded;color:#661d1d}' +
-    '.cws-done{background:var(--surface,#fff);border-radius:14px;padding:16px 18px;max-width:520px;margin:14px 0 4px;color:var(--ink,#1d3236)}' +
+    '.cws-done{overflow-wrap:anywhere;background:var(--surface,#fff);border-radius:14px;padding:16px 18px;max-width:520px;margin:14px 0 4px;color:var(--ink,#1d3236)}' +
     '.cws-done b{color:var(--teal,#1f6f78)}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  var direct = '<p class="fine">Need it this minute? <a href="/free-fridge-emergency-page.pdf" download>Australia (A4)</a> · <a href="/free-fridge-emergency-page-us.pdf" download>US (Letter)</a> · Other countries: <a href="/free-fridge-emergency-page-intl.pdf" download>A4</a> or <a href="/free-fridge-emergency-page-intl-letter.pdf" download>Letter</a></p>';
+  // 2 Dec 2026: folded away so the email option is clearly the main one; clicks are counted (t.js event d, or e after sign-up).
+  var direct = '<details class="fine"><summary>Can\'t use email? Download it instead</summary><p class="fine" style="margin-top:6px"><a href="/free-fridge-emergency-page.pdf" download>Australia (A4)</a> · <a href="/free-fridge-emergency-page-us.pdf" download>US (Letter)</a> · Other countries: <a href="/free-fridge-emergency-page-intl.pdf" download>A4</a> or <a href="/free-fridge-emergency-page-intl-letter.pdf" download>Letter</a></p></details>';
 
   // A guess from the device's time zone only (no location tracking); the person can change it.
   function guess() {
@@ -79,6 +81,10 @@
         .catch(fail);
     });
   }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.cws a[href$=".pdf"], .cws-done a[href$=".pdf"]');
+    if (a && window.cwTrack) window.cwTrack(a.closest('.cws-done') ? 'e' : 'd');
+  });
   function init() { var b = document.querySelectorAll('[data-cw-signup]'); for (var i = 0; i < b.length; i++) build(b[i], i); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

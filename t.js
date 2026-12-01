@@ -5,6 +5,7 @@
    - Records an event by loading a tiny hidden page /t/<event>/<source>/ that carries the same Cloudflare
      Web Analytics beacon as every page, so the counts show up in the analytics we already have:
        v = arrived from a post or another site   s = sign-up form sent   c = sign-up confirmed (/free/)
+       d = page downloaded without the email form   e = downloaded from the "check your inbox" message after the form
        b = clicked through to a shop (Payhip, Etsy, Lulu)
    The nightly scoreboard (carewell-agent/post_stats.py) turns these into visits, sign-ups and shop clicks per platform and post. */
 (function () {
