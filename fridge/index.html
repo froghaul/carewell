@@ -28,6 +28,18 @@ ul.ticks li{padding-left:30px;position:relative;margin:6px 0}
 ul.ticks li:before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
 .more{background:var(--teal-soft);border-radius:22px;padding:24px;margin:28px 0}
 .more a{color:var(--teal);font-weight:700}
+@media(max-width:600px){ /* 2 Dec 2026: email box + button on the first phone screen */
+.eyebrow{display:none}
+h1{font-size:28px;margin:14px 0 6px}
+.lede{font-size:16px;line-height:1.4;margin:0}
+.box{padding:12px 16px;margin:10px 0}
+.box h2{font-size:22px;margin:0}
+.box>p{display:none}
+.cws{margin:6px 0 0!important;gap:8px!important}
+.cws label{font-size:.85rem!important;gap:2px!important}
+.cws input[type=email],.cws select{padding:8px 12px!important}
+.cws button{width:100%;padding:11px 20px!important}
+}
 footer{padding:30px 0 50px;color:var(--muted);font-size:15px}
 footer a{color:var(--teal)}
 </style>
@@ -41,7 +53,7 @@ footer a{color:var(--teal)}
 <div class="box">
   <h2>Get your free fridge page</h2>
   <p>Pop your email in and we'll send it straight over (A4 and US Letter). Print it, fill it in by hand, stick it on the fridge.</p>
-  <div data-cw-signup></div>
+  <div data-cw-signup="compact"></div>
 </div>
 
 <img class="shot" src="/img/fridge-page.jpg" alt="The Carewell fridge emergency page, filled in with made-up sample details: allergies, conditions, medicines with tick-box times, doctor and emergency contacts on one A4 sheet" width="900">
