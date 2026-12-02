@@ -1,4 +1,4 @@
-/* Carewell email sign-up (Brevo double opt-in → list "Carewell free fridge page" → welcome email; confirm link → /free/).
+/* Carewell email sign-up (Brevo form, NO confirm email since 2 Dec 2026 → list "Carewell free fridge page" → the welcome automation emails the page at once).
    Put <div data-cw-signup></div> where the form should go. Optional: data-cw-signup="compact" (no first-name field),
    Country question (30 Nov 2026): Brevo's form only keeps EMAIL + FIRSTNAME, so the answer goes on the end of the first
    name ("Pat ~US"; AU, US, XX = somewhere else) and ~/moneypot/carewell_people.py moves it to CARE_COUNTRY.
@@ -74,8 +74,8 @@
         .then(function (j) {
           if (!j || !j.success) return fail();
           if (window.cwTrack) window.cwTrack('s');
-          box.innerHTML = '<div class="cws-done" role="status"><p style="margin:0 0 6px"><b>Nearly there: check your inbox.</b></p>' +
-            '<p style="margin:0">We\'ve sent an email to ' + em.replace(/[<>&"]/g, '') + '. Click <b>“Yes, send me the page”</b> in it and the fridge page is yours. ' +
+          box.innerHTML = '<div class="cws-done" role="status"><p style="margin:0 0 6px"><b>Done: it\'s on its way.</b></p>' +
+            '<p style="margin:0">We\'ve emailed the fridge page to ' + em.replace(/[<>&"]/g, '') + '. ' +
             'If it isn\'t there in a few minutes, look in Spam or Promotions.</p>' + (showDirect ? '<p class="fine" style="margin-top:10px"><a href="/free-fridge-emergency-page' + pdf[0] + '.pdf" download>Download it now anyway (' + pdf[1] + ')</a></p>' : '') + '</div>';
         })
         .catch(fail);
