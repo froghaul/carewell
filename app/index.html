@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carewell Medicine Tracker app: coming soon — Carewell Kits</title>
+<link rel="canonical" href="https://carewellkits.com/app/">
+<meta name="description" content="Know when Mum's and Dad's medicines run out, when they need a new script, and who counted what. A simple app for family carers, with a big-button view for the person you care for. Coming soon.">
+<meta property="og:title" content="Carewell Medicine Tracker: coming soon">
+<meta property="og:description" content="Never run out of Mum's tablets again. Join the list and we'll tell you when it's ready.">
+<meta property="og:image" content="https://carewellkits.com/img/app-kitchen-tablet.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+/* One permanent address for every QR code (6 Dec 2026). While the app is being built this page is the waiting list.
+   When the app is out, fill in STORE and each phone goes straight to the right place; everything else stays on this page.
+   The ?s= tag (where the QR was printed) is kept for counting by /t.js. */
+(function () {
+  var STORE = { ios: '', android: '', web: '' };   // e.g. ios: 'https://apps.apple.com/…', android: 'https://play.google.com/…', web: 'https://app.carewellkits.com/'
+  var ua = navigator.userAgent || '', to = '';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) to = STORE.ios || STORE.web;
+  else if (/Android/.test(ua)) to = STORE.android || STORE.web;
+  else to = STORE.web;
+  if (to) location.replace(to);
+})();
+</script>
+<style>
+:root{--bg:#fdf6ec;--ink:#24323a;--teal:#1f6f78;--teal-soft:#e3f0f0;--coral:#e07a5f;--muted:#5d6b72;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.eyebrow{color:var(--coral);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px;margin-top:36px}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;color:var(--teal);font-weight:400;line-height:1.1;margin:.2em 0}
+h1{font-size:clamp(32px,6.5vw,50px)}
+h2{font-size:clamp(25px,4.5vw,32px)}
+.lede{font-size:clamp(18px,2.4vw,21px)}
+.box{background:#fdeee9;border-radius:22px;padding:24px 24px 18px;margin:22px 0}
+img.shot{width:100%;height:auto;border-radius:16px;box-shadow:0 10px 30px rgba(31,111,120,.15);display:block;margin:22px auto 8px}
+.cap{font-size:14px;color:var(--muted);text-align:center;margin:0 0 18px}
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{padding-left:30px;position:relative;margin:8px 0}
+ul.ticks li:before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+.more{background:var(--teal-soft);border-radius:22px;padding:24px;margin:28px 0}
+.more a{color:var(--teal);font-weight:700}
+@media(max-width:600px){
+.eyebrow{display:none}
+h1{font-size:28px;margin:14px 0 6px}
+.lede{font-size:16px;line-height:1.4;margin:0}
+.box{padding:12px 16px;margin:10px 0}
+.box h2{font-size:22px;margin:0}
+.box>p{display:none}
+.cws{margin:6px 0 0!important;gap:8px!important}
+.cws label{font-size:.85rem!important;gap:2px!important}
+.cws input[type=email],.cws select{padding:8px 12px!important}
+.cws button{width:100%;padding:11px 20px!important}
+}
+footer{padding:30px 0 50px;color:var(--muted);font-size:15px}
+footer a{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Coming soon from Carewell</p>
+<h1>Never run out of Mum's tablets again</h1>
+<p class="lede">The Carewell Medicine Tracker app works out when each medicine runs out and when it's time for a new script, and it tells you before it happens. You can share it with the family.</p>
+
+<div class="box">
+  <h2>Be the first to know</h2>
+  <p>We're building it now. Pop your email in and we'll tell you the day it's ready.</p>
+  <div data-cw-signup="app" data-direct="0"></div>
+</div>
+
+<img class="shot" src="/img/app-kitchen-tablet.jpg" alt="An early design of the app on a kitchen tablet: Mum's and Dad's medicines as big coloured tiles, each showing how many tablets are left and how many days they will last, with a banner saying Dad's medicine is running low.">
+<p class="cap">An early design: an old tablet on the kitchen bench, showing Mum's and Dad's medicines.</p>
+
+<h2>What it does</h2>
+<ul class="ticks">
+  <li>Shows how many days each medicine will last, and the date it runs out</li>
+  <li>Reminds you to see the doctor before the last repeat runs out</li>
+  <li>A big-button view for Mum or Dad: tap a medicine, count it, done</li>
+  <li>Share with brothers, sisters and helpers, and choose what each one can change</li>
+  <li>History with undo, so a mix-up at the chemist is easy to fix</li>
+  <li>Works on phones, tablets and computers. We never sell or share your family's health information</li>
+</ul>
+
+<div class="more">
+  <p style="margin:0 0 8px"><b>Want something on paper now?</b> Our free fridge emergency page and the printed Carer's Logbook work today, with no app needed.</p>
+  <a href="/tools/">See the kits and logbook →</a>
+</div>
+
+<footer>
+  <p><a href="/">← Help for carers: start here</a></p>
+  <p>Carewell Kits · organisers for families looking after an older parent. Not medical advice: in an emergency call your local emergency number (000 in Australia, 911 in the US).</p>
+</footer>
+</div>
+<script src="/signup.js" defer></script>
+<script src="/t.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cf8fc31286004e2e8cccc2bdc8f813a1"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/follow.js" defer></script>
+</body>
+</html>

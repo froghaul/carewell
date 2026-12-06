@@ -37,6 +37,8 @@
 
   function build(box, n) {
     var compact = box.getAttribute('data-cw-signup') === 'compact';
+    var app = box.getAttribute('data-cw-signup') === 'app';  // 6 Dec 2026: app waiting list (/app), marks the name ~APP
+    var btnText = app ? 'Tell me when it\'s ready' : 'Email me the page';
     var showDirect = box.getAttribute('data-direct') !== '0';
     var id = 'cws' + n;
     box.innerHTML =
@@ -48,9 +50,9 @@
       '<label for="' + id + 'c">Where does the person you care for live?<select id="' + id + 'c"><option value="">Please choose</option><option value="AU">Australia</option><option value="US">United States</option><option value="XX">Somewhere else</option></select></label>' +
       '<div class="hp" aria-hidden="true"><input type="text" name="email_address_check" tabindex="-1" autocomplete="off" value=""></div>' +
       '<input type="hidden" name="locale" value="en">' +
-      '<button type="submit">Email me the page</button>' +
+      '<button type="submit">' + btnText + '</button>' +
       '<p class="msg err" role="alert" hidden></p>' +
-      '<p class="fine">We\'ll email you the page, plus the odd short note from Ben with tips for carers and offers for our paid kits and printed logbook (posted in Australia only). Unsubscribe any time.</p>' +
+      '<p class="fine">' + (app ? 'We\'ll email you when the app is ready. While you wait, we\'ll send our free fridge emergency page, plus' : 'We\'ll email you the page, plus') + ' the odd short note from Ben with tips for carers and offers for our paid kits and printed logbook (posted in Australia only). Unsubscribe any time.</p>' +
       (showDirect ? direct : '') +
       '</form>';
     var sel = box.querySelector('select'); sel.value = guess();
@@ -61,12 +63,13 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = 'Please check the email address.'; err.hidden = false; f.EMAIL.focus(); return; }
       err.hidden = true; btn.disabled = true; btn.textContent = 'Sending…';
       var fail = function () {
-        btn.disabled = false; btn.textContent = 'Email me the page';
+        btn.disabled = false; btn.textContent = btnText;
         err.innerHTML = 'Sorry, that didn\'t go through. Please try again, or <a href="/free-fridge-emergency-page' + pdf[0] + '.pdf" download>download the page here</a>.';
         err.hidden = false;
       };
       var fd = new FormData(f), c = sel.value, nm = String(fd.get('FIRSTNAME') || '').replace(/~/g, '').trim().slice(0, 190);
-      fd.set('FIRSTNAME', c ? (nm + ' ~' + c).trim() : nm);
+      var mark = (app ? ' ~APP' : '') + (c ? ' ~' + c : '');
+      fd.set('FIRSTNAME', (nm + mark).trim());
       try { if (c) localStorage.setItem('cw_country', c); else localStorage.removeItem('cw_country'); } catch (x) {}
       var pdf = c === 'US' ? ['-us', 'US Letter'] : c === 'AU' ? ['', 'A4'] : ['-intl', 'A4'];
       fetch(ACTION + '?isAjax=1', { method: 'POST', body: fd })
@@ -74,6 +77,7 @@
         .then(function (j) {
           if (!j || !j.success) return fail();
           if (window.cwTrack) window.cwTrack('s');
+          if (app) { box.innerHTML = '<div class="cws-done" role="status"><p style="margin:0 0 6px"><b>You\'re on the list.</b></p><p style="margin:0">We\'ll email ' + em.replace(/[<>&"]/g, '') + ' when the app is ready. Our free fridge emergency page is on its way now too (look in Spam or Promotions if it isn\'t there soon).</p></div>'; return; }
           box.innerHTML = '<div class="cws-done" role="status"><p style="margin:0 0 6px"><b>Done: it\'s on its way.</b></p>' +
             '<p style="margin:0">We\'ve emailed the fridge page to ' + em.replace(/[<>&"]/g, '') + '. ' +
             'If it isn\'t there in a few minutes, look in Spam or Promotions.</p>' + (showDirect ? '<p class="fine" style="margin-top:10px"><a href="/free-fridge-emergency-page' + pdf[0] + '.pdf" download>Download it now anyway (' + pdf[1] + ')</a></p>' : '') + '</div>';
