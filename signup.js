@@ -2,7 +2,9 @@
    Put <div data-cw-signup></div> where the form should go. Optional: data-cw-signup="compact" (no first-name field),
    Country question (30 Nov 2026): Brevo's form only keeps EMAIL + FIRSTNAME, so the answer goes on the end of the first
    name ("Pat ~US"; AU, US, XX = somewhere else) and ~/moneypot/carewell_people.py moves it to CARE_COUNTRY.
-   data-direct="0" (hide the "just download it" links). Posts straight to Brevo's form endpoint (CORS allows this site). */
+   data-direct="0" (hide the "just download it" links).
+   10 Dec 2026 (Chris's yes, by email): DOWNLOAD FIRST. A big button downloads the page at once (no email); the email form
+   below it is optional. Download clicks are still t.js event d, so the week before/after can be compared. Posts straight to Brevo's form endpoint (CORS allows this site). */
 (function () {
   var ACTION = 'https://bf0543fd.sibforms.com/serve/MUIFAHeeQCWPRadox94sIWw_gXq8LrXmVdG5wOVy2DLdv8Gk9PmqAKCdpao-ryG52lQVoODGQ7elYdQsCZaDOCmPMOvThBQRTVHubEftaBI9m-d7Sn1GH39AV3cdRJ5Zwb8CbPC_y8vqWNenEiM49f1-jaIUhBnWxFeS93OmQBWufGWImxkurhgqObpzKwSphvknWGF1yw2kYsvcGg==';
   var css = '.cws{display:grid;gap:10px;max-width:520px;margin:14px 0 4px}' +
@@ -14,6 +16,11 @@
     '.cws input:focus,.cws select:focus{outline:3px solid var(--sun,#f2b544);outline-offset:1px;border-color:var(--teal,#1f6f78)}' +
     '.cws button{font:inherit;font-weight:700;cursor:pointer;justify-self:start;background:var(--teal,#1f6f78);color:#fff;border:0;border-radius:999px;padding:13px 26px}' +
     '.cws button[disabled]{opacity:.6;cursor:wait}' +
+    '.cws a.dl{display:inline-block;justify-self:start;background:var(--teal,#1f6f78);color:#fff;font-weight:800;font-size:1.1rem;text-decoration:none;border-radius:999px;padding:15px 30px}' +
+    '.cws a.dl:hover{filter:brightness(1.08)}' +
+    '.cws .opt{border-top:2px dashed var(--line,#d9ddd5);padding-top:12px;margin-top:6px;display:grid;gap:10px}' +
+    '.cws .opt>p{margin:0;font-weight:700}' +
+    '.cws.dlfirst button{background:var(--surface,#fff);color:var(--teal,#1f6f78);border:2px solid var(--teal,#1f6f78)}' +
     '.cws .fine{font-size:.9rem;color:var(--muted,#5d6b72);margin:0}' +
     '.cws .fine a{color:var(--teal,#1f6f78)}' +
     '.cws summary{cursor:pointer}' +
@@ -41,6 +48,27 @@
     var btnText = app ? 'Tell me when it\'s ready' : 'Email me the page';
     var showDirect = box.getAttribute('data-direct') !== '0';
     var id = 'cws' + n;
+    var dlFirst = showDirect && !app;
+    var PDFS = { AU: ['', 'A4'], US: ['-us', 'US Letter'], XX: ['-intl', 'A4'], '': ['-intl', 'A4'] };
+    var emailBits =
+      '<div class="row' + (compact ? '' : ' two') + '">' +
+      '<label for="' + id + 'e">Your email<input id="' + id + 'e" type="email" name="EMAIL" autocomplete="email" required placeholder="you@example.com"></label>' +
+      (compact ? '' : '<label for="' + id + 'n"><span>First name <i>(optional)</i></span><input id="' + id + 'n" type="text" name="FIRSTNAME" maxlength="200" autocomplete="given-name"></label>') +
+      '</div>';
+    var countryQ = '<label for="' + id + 'c">Where does the person you care for live?<select id="' + id + 'c"><option value="">Please choose</option><option value="AU">Australia</option><option value="US">United States</option><option value="XX">Somewhere else</option></select></label>';
+    var hidden = '<div class="hp" aria-hidden="true"><input type="text" name="email_address_check" tabindex="-1" autocomplete="off" value=""></div>' +
+      '<input type="hidden" name="locale" value="en">';
+    var fine = '<p class="fine">' + (app ? 'We\'ll email you when the app is ready. While you wait, we\'ll send our free fridge emergency page, plus' : 'We\'ll email you the page, plus') + ' the odd short note from Ben with tips for carers and offers for our paid kits and printed logbook (posted in Australia only). Unsubscribe any time.</p>';
+    if (dlFirst) {
+      btnText = 'Email it to me';
+      box.innerHTML =
+        '<form class="cws dlfirst" novalidate>' + countryQ +
+        '<a class="dl" href="/free-fridge-emergency-page-intl.pdf" download>Download the free page</a>' +
+        '<p class="fine">Free, no email needed. Other versions: <a href="/free-fridge-emergency-page.pdf" download>Australia (A4)</a> · <a href="/free-fridge-emergency-page-us.pdf" download>US (Letter)</a> · <a href="/free-fridge-emergency-page-intl.pdf" download>other countries (A4)</a> or <a href="/free-fridge-emergency-page-intl-letter.pdf" download>Letter</a></p>' +
+        '<div class="opt"><p>Or have it emailed, plus a few carer tips <i style="font-weight:400;font-style:normal;color:var(--muted,#5d6b72)">(optional)</i></p>' +
+        emailBits + hidden + '<button type="submit">' + btnText + '</button>' +
+        '<p class="msg err" role="alert" hidden></p>' + fine + '</div></form>';
+    } else
     box.innerHTML =
       '<form class="cws" novalidate>' +
       '<div class="row' + (compact ? '' : ' two') + '">' +
@@ -56,6 +84,11 @@
       (showDirect ? direct : '') +
       '</form>';
     var sel = box.querySelector('select'); sel.value = guess();
+    var dl = box.querySelector('a.dl');
+    if (dl) {
+      var setDl = function () { var p = PDFS[sel.value] || PDFS['']; dl.href = '/free-fridge-emergency-page' + p[0] + '.pdf'; dl.textContent = 'Download the free page (' + p[1] + ')'; };
+      sel.addEventListener('change', setDl); setDl();
+    }
     var f = box.querySelector('form'), err = f.querySelector('.msg'), btn = f.querySelector('button');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
