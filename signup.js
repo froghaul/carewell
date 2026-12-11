@@ -88,6 +88,14 @@
     if (dl) {
       var setDl = function () { var p = PDFS[sel.value] || PDFS['']; dl.href = '/free-fridge-emergency-page' + p[0] + '.pdf'; dl.textContent = 'Download the free page (' + p[1] + ')'; };
       sel.addEventListener('change', setDl); setDl();
+      // 11 Dec 2026 (Chris's yes): the moment they download, show the A$14 kit as the next step (once; download goes ahead).
+      dl.addEventListener('click', function () {
+        if (box.querySelector('.cws-next')) return;
+        var n = document.createElement('p'); n.className = 'cws-next fine'; n.setAttribute('role', 'status');
+        n.style.cssText = 'margin:4px 0 0;padding:10px 14px;background:#e3f0f0;border-radius:12px;color:inherit';
+        n.innerHTML = '<b>Downloading now.</b> Next step: the <b>Family Carer Kit</b> has the fridge page plus a medicines list, appointments, daily log and a doctor visit summary. A$14, instant download. <a href="https://payhip.com/buy?link=wTUpe">Get the kit →</a>';
+        dl.parentNode.insertBefore(n, dl.nextSibling);
+      });
     }
     var f = box.querySelector('form'), err = f.querySelector('.msg'), btn = f.querySelector('button');
     f.addEventListener('submit', function (e) {
