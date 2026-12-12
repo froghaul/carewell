@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /etsy/
+Disallow: /get/
 
 Sitemap: https://carewellkits.com/sitemap.xml

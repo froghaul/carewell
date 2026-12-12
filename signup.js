@@ -63,8 +63,8 @@
       btnText = 'Email it to me';
       box.innerHTML =
         '<form class="cws dlfirst" novalidate>' + countryQ +
-        '<a class="dl" href="/free-fridge-emergency-page-intl.pdf" download>Download the free page</a>' +
-        '<p class="fine">Free, no email needed. Other versions: <a href="/free-fridge-emergency-page.pdf" download>Australia (A4)</a> · <a href="/free-fridge-emergency-page-us.pdf" download>US (Letter)</a> · <a href="/free-fridge-emergency-page-intl.pdf" download>other countries (A4)</a> or <a href="/free-fridge-emergency-page-intl-letter.pdf" download>Letter</a></p>' +
+        '<a class="dl" href="/get/intl/">Download the free page</a>' +
+        '<p class="fine">Free, no email needed. Other versions: <a href="/get/au/">Australia (A4)</a> · <a href="/get/us/">US (Letter)</a> · <a href="/get/intl/">other countries (A4)</a> or <a href="/get/intl-letter/">Letter</a></p>' +
         '<div class="opt"><p>Or have it emailed, plus a few carer tips <i style="font-weight:400;font-style:normal;color:var(--muted,#5d6b72)">(optional)</i></p>' +
         emailBits + hidden + '<button type="submit">' + btnText + '</button>' +
         '<p class="msg err" role="alert" hidden></p>' + fine + '</div></form>';
@@ -86,16 +86,9 @@
     var sel = box.querySelector('select'); sel.value = guess();
     var dl = box.querySelector('a.dl');
     if (dl) {
-      var setDl = function () { var p = PDFS[sel.value] || PDFS['']; dl.href = '/free-fridge-emergency-page' + p[0] + '.pdf'; dl.textContent = 'Download the free page (' + p[1] + ')'; };
+      var setDl = function () { var p = PDFS[sel.value] || PDFS['']; dl.href = '/get/' + ({'': 'au', '-us': 'us', '-intl': 'intl'}[p[0]] || 'intl') + '/'; dl.textContent = 'Download the free page (' + p[1] + ')'; };
       sel.addEventListener('change', setDl); setDl();
-      // 11 Dec 2026 (Chris's yes): the moment they download, show the A$14 kit as the next step (once; download goes ahead).
-      dl.addEventListener('click', function () {
-        if (box.querySelector('.cws-next')) return;
-        var n = document.createElement('p'); n.className = 'cws-next fine'; n.setAttribute('role', 'status');
-        n.style.cssText = 'margin:4px 0 0;padding:10px 14px;background:#e3f0f0;border-radius:12px;color:inherit';
-        n.innerHTML = '<b>Downloading now.</b> Next step: the <b>Family Carer Kit</b> has the fridge page plus a medicines list, appointments, daily log and a doctor visit summary. A$14, instant download. <a href="https://payhip.com/buy?link=wTUpe">Get the kit →</a>';
-        dl.parentNode.insertBefore(n, dl.nextSibling);
-      });
+      // 12 Dec 2026: Download now goes to the /get/<version>/ counter page (counts it, starts the PDF, shows phone tips + kit offer).
     }
     var f = box.querySelector('form'), err = f.querySelector('.msg'), btn = f.querySelector('button');
     f.addEventListener('submit', function (e) {
