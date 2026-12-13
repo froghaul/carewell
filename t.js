@@ -39,8 +39,12 @@
     try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
   }
   var src = (saved && saved.s) || 'direct';
+  // 13 Dec 2026: the /get/ download pages often open in a NEW browser (Facebook's in-app browser hands them to Chrome),
+  // which doesn't share localStorage, so the source used to be lost (downloads showed as plain "fb" + a fake arrival).
+  // Links to /get/ now carry the source as ?s= (see the click handler below); on /get/ that is not a new arrival.
+  var onGet = /^\/get\//.test(location.pathname);
   var go = function () {
-    if (arrived) ping('v/' + src);
+    if (arrived && !(onGet && q.get('s'))) ping('v/' + src);
     if (/^\/free\/?/.test(location.pathname)) ping('c/' + src);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
@@ -51,6 +55,10 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
+    if (a.host === location.host && /^\/get\//.test(a.pathname) && src !== 'direct') {   // carry the source to the download page
+      try { var u = new URL(a.href); u.searchParams.set('s', src); a.href = u.toString(); } catch (er) {}
+      return;
+    }
     var m = /^https?:\/\/(?:[a-z0-9-]+\.)*(payhip\.com|etsy\.com|lulu\.com)\//i.exec(a.href);
     if (!m) return;
     ping('b/' + src + '/' + m[1].split('.')[0].toLowerCase());
