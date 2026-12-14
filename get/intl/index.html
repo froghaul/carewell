@@ -16,6 +16,7 @@ a.btn{display:inline-block;background:var(--teal);color:#fff;font-weight:800;fon
 .tip{background:#fff;border-radius:16px;padding:14px 18px;margin:16px 0;font-size:16px}
 .tip b{color:var(--teal)}
 .kit{background:var(--teal-soft);border-radius:22px;padding:22px;margin:24px 0}.kit a{color:var(--teal);font-weight:700}
+.mail{background:#fff;border-radius:22px;padding:20px 22px;margin:24px 0}.mail h2{margin:0 0 6px}
 footer{color:var(--muted);font-size:15px}footer a{color:var(--teal)}
 </style></head><body><div class="wrap">
 <h1>Your free fridge page is on its way</h1>
@@ -23,6 +24,12 @@ footer{color:var(--muted);font-size:15px}footer a{color:var(--teal)}
 <a class="btn" id="get" href="/free-fridge-emergency-page-intl.pdf" download>Get the fridge page · A4</a>
 <div class="tip"><b>On a phone?</b> If the page opens on screen instead of saving, tap <b>⋮</b> (Android) or the <b>share</b> button (iPhone), then <b>Download</b> or <b>Print</b>. If Facebook asks to open another app, tap <b>Continue</b>.</div>
 <div class="tip"><b>Then:</b> print it, fill it in by hand, and stick it on the fridge where a paramedic will see it.</div>
+<!-- 14 Dec 2026 (Chris's yes): optional "Email me a copy" (email only, not a gate). Same Brevo list; counted as t.js event g. -->
+<div class="mail">
+  <h2>Want a copy in your inbox?</h2>
+  <p style="margin:0 0 10px;font-size:16px">Handy if it won't save on your phone, or you'd like to print it later. We'll email you the page now, then two short emails this week: a few tips, and one about our carer kits. Unsubscribe any time.</p>
+  <div data-cw-signup="get" data-country="XX"></div>
+</div>
 <div class="kit">
   <p style="margin:0 0 8px"><b>Want the rest sorted too?</b> The Family Carer Kit has this fridge page plus a medicines and stock list, appointments, a daily log, contacts and a one-page doctor visit summary. A$14, instant download, print as many copies as you need.</p>
   <a href="https://payhip.com/buy?link=wTUpe">Get the Family Carer Kit · A$14 →</a>
@@ -33,6 +40,7 @@ footer{color:var(--muted);font-size:15px}footer a{color:var(--teal)}
 <p>Questions? Email <a href="mailto:hello@carewellkits.com">hello@carewellkits.com</a></p></footer>
 </div>
 <script src="/t.js"></script>
+<script src="/signup.js"></script>
 <script>
 (function(){
   if (window.cwTrack) window.cwTrack('d');

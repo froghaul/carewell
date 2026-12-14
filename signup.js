@@ -42,7 +42,41 @@
     return '';
   }
 
+  // 14 Dec 2026 (Chris's yes, via Duet): optional "Email me a copy" box on the /get/<version>/ download pages.
+  // <div data-cw-signup="get" data-country="AU|US|XX"></div>. Email only, same Brevo form and list (welcome + day 2 + day 5).
+  // Source: "~GET" in the first name (carewell_people.tidy() turns it into SIGNUP_SOURCE=get) + t.js event g (not s),
+  // so /get/ sign-ups are counted apart from the fridge page form.
+  function buildGet(box, n) {
+    var id = 'cwg' + n, c = (box.getAttribute('data-country') || '').toUpperCase(), btnText = 'Email me a copy';
+    box.innerHTML =
+      '<form class="cws" novalidate style="margin:0">' +
+      '<label for="' + id + 'e">Your email<input id="' + id + 'e" type="email" name="EMAIL" autocomplete="email" required placeholder="you@example.com"></label>' +
+      '<div class="hp" aria-hidden="true"><input type="text" name="email_address_check" tabindex="-1" autocomplete="off" value=""></div>' +
+      '<input type="hidden" name="locale" value="en">' +
+      '<button type="submit">' + btnText + '</button>' +
+      '<p class="msg err" role="alert" hidden></p></form>';
+    var f = box.querySelector('form'), err = f.querySelector('.msg'), btn = f.querySelector('button');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var em = f.EMAIL.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = 'Please check the email address.'; err.hidden = false; f.EMAIL.focus(); return; }
+      err.hidden = true; btn.disabled = true; btn.textContent = 'Sending…';
+      var fail = function () { btn.disabled = false; btn.textContent = btnText; err.textContent = 'Sorry, that didn\'t go through. Please try again.'; err.hidden = false; };
+      var fd = new FormData(f);
+      fd.set('FIRSTNAME', ('~GET' + (/^(AU|US|XX)$/.test(c) ? ' ~' + c : '')));
+      fetch(ACTION + '?isAjax=1', { method: 'POST', body: fd })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || !j.success) return fail();
+          if (window.cwTrack) window.cwTrack('g');
+          box.innerHTML = '<div class="cws-done" role="status" style="margin:0"><p style="margin:0">Done. It should arrive in a minute (check junk just in case).</p></div>';
+        })
+        .catch(fail);
+    });
+  }
+
   function build(box, n) {
+    if (box.getAttribute('data-cw-signup') === 'get') return buildGet(box, n);
     var compact = box.getAttribute('data-cw-signup') === 'compact';
     var app = box.getAttribute('data-cw-signup') === 'app';  // 6 Dec 2026: app waiting list (/app), marks the name ~APP
     var btnText = app ? 'Tell me when it\'s ready' : 'Email me the page';
