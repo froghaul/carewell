@@ -7,6 +7,8 @@
        v = arrived from a post or another site   s = sign-up form sent   c = sign-up confirmed (/free/)
        d = page downloaded without the email form   e = downloaded from the "check your inbox" message after the form
        b = clicked through to a shop (Payhip, Etsy, Lulu)
+       21 Dec 2026: shop links now go via /go/?to=<shop link>&s=<source>, a real page that records b and moves on after 1.3 s
+       (the old 0.6 s wait before leaving the site was too short: no shop click was ever recorded).
    The nightly scoreboard (carewell-agent/post_stats.py) turns these into visits, sign-ups and shop clicks per platform and post. */
 (function () {
   if (location.pathname.indexOf('/t/') === 0) return;
@@ -42,10 +44,14 @@
   // 13 Dec 2026: the /get/ download pages often open in a NEW browser (Facebook's in-app browser hands them to Chrome),
   // which doesn't share localStorage, so the source used to be lost (downloads showed as plain "fb" + a fake arrival).
   // Links to /get/ now carry the source as ?s= (see the click handler below); on /get/ that is not a new arrival.
-  var onGet = /^\/get\//.test(location.pathname);
+  var onGet = /^\/(get|go)\//.test(location.pathname);
   var go = function () {
     if (arrived && !(onGet && q.get('s'))) ping('v/' + src);
     if (/^\/free\/?/.test(location.pathname)) ping('c/' + src);
+    if (/^\/go\//.test(location.pathname)) {   // 21 Dec 2026: shop click counter page
+      var sm = /^https:\/\/(?:[a-z0-9-]+\.)*(payhip|etsy|lulu)\.com\//i.exec(q.get('to') || '');
+      if (sm) ping('b/' + src + '/' + sm[1].toLowerCase());
+    }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 
@@ -54,16 +60,14 @@
   // Shop click-throughs: record, then follow the link a moment later so the record has time to go out.
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    if (!a) return;
+    if (!a || /^\/go\//.test(location.pathname)) return;   // the /go/ page's own link goes straight to the shop
     if (a.host === location.host && /^\/get\//.test(a.pathname) && src !== 'direct') {   // carry the source to the download page
       try { var u = new URL(a.href); u.searchParams.set('s', src); a.href = u.toString(); } catch (er) {}
       return;
     }
     var m = /^https?:\/\/(?:[a-z0-9-]+\.)*(payhip\.com|etsy\.com|lulu\.com)\//i.exec(a.href);
     if (!m) return;
-    ping('b/' + src + '/' + m[1].split('.')[0].toLowerCase());
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
-    e.preventDefault();
-    setTimeout(function () { location.href = a.href; }, 600);
+    // Send the click through /go/, which records it while the visitor is still on our site, then opens the shop.
+    a.href = '/go/?to=' + encodeURIComponent(a.href) + '&s=' + encodeURIComponent(src);
   }, true);
 })();
