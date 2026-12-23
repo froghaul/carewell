@@ -4,7 +4,8 @@
    name ("Pat ~US"; AU, US, XX = somewhere else) and ~/moneypot/carewell_people.py moves it to CARE_COUNTRY.
    data-direct="0" (hide the "just download it" links).
    10 Dec 2026 (Chris's yes, by email): DOWNLOAD FIRST. A big button downloads the page at once (no email); the email form
-   below it is optional. Download clicks are still t.js event d, so the week before/after can be compared. Posts straight to Brevo's form endpoint (CORS allows this site). */
+   below it is optional. Download clicks are still t.js event d, so the week before/after can be compared. Posts straight to Brevo's form endpoint (CORS allows this site).
+   23 Dec 2026: boxes mention 30% off (code CAREWELL30, sent in the day-5 email; see Money pot/Carewell decisions.md). */
 (function () {
   var ACTION = 'https://bf0543fd.sibforms.com/serve/MUIFAHeeQCWPRadox94sIWw_gXq8LrXmVdG5wOVy2DLdv8Gk9PmqAKCdpao-ryG52lQVoODGQ7elYdQsCZaDOCmPMOvThBQRTVHubEftaBI9m-d7Sn1GH39AV3cdRJ5Zwb8CbPC_y8vqWNenEiM49f1-jaIUhBnWxFeS93OmQBWufGWImxkurhgqObpzKwSphvknWGF1yw2kYsvcGg==';
   var css = '.cws{display:grid;gap:10px;max-width:520px;margin:14px 0 4px}' +
@@ -92,14 +93,14 @@
     var countryQ = '<label for="' + id + 'c">Where does the person you care for live?<select id="' + id + 'c"><option value="">Please choose</option><option value="AU">Australia</option><option value="US">United States</option><option value="XX">Somewhere else</option></select></label>';
     var hidden = '<div class="hp" aria-hidden="true"><input type="text" name="email_address_check" tabindex="-1" autocomplete="off" value=""></div>' +
       '<input type="hidden" name="locale" value="en">';
-    var fine = '<p class="fine">' + (app ? 'We\'ll email you when the app is ready. While you wait, we\'ll send our free fridge emergency page, plus' : 'We\'ll email you the page, plus') + ' the odd short note from Ben with tips for carers and offers for our paid kits and printed logbook (posted in Australia only). Unsubscribe any time.</p>';
+    var fine = '<p class="fine">' + (app ? 'We\'ll email you when the app is ready. While you wait, we\'ll send our free fridge emergency page, plus' : 'We\'ll email you the page and a 30% off code for our kits, plus') + ' the odd short note from Ben with tips for carers and offers for our paid kits and printed logbook (posted in Australia only). Unsubscribe any time.</p>';
     if (dlFirst) {
       btnText = 'Email it to me';
       box.innerHTML =
         '<form class="cws dlfirst" novalidate>' + countryQ +
         '<a class="dl" href="/get/intl/">Download the free page</a>' +
         '<p class="fine">Free, no email needed. Other versions: <a href="/get/au/">Australia (A4)</a> · <a href="/get/us/">US (Letter)</a> · <a href="/get/intl/">other countries (A4)</a> or <a href="/get/intl-letter/">Letter</a></p>' +
-        '<div class="opt"><p>Or have it emailed, plus a few carer tips <i style="font-weight:400;font-style:normal;color:var(--muted,#5d6b72)">(optional)</i></p>' +
+        '<div class="opt"><p>Or have it emailed, plus a few carer tips and <b>30% off</b> our kits <i style="font-weight:400;font-style:normal;color:var(--muted,#5d6b72)">(optional)</i></p>' +
         emailBits + hidden + '<button type="submit">' + btnText + '</button>' +
         '<p class="msg err" role="alert" hidden></p>' + fine + '</div></form>';
     } else
@@ -114,7 +115,7 @@
       '<input type="hidden" name="locale" value="en">' +
       '<button type="submit">' + btnText + '</button>' +
       '<p class="msg err" role="alert" hidden></p>' +
-      '<p class="fine">' + (app ? 'We\'ll email you when the app is ready. While you wait, we\'ll send our free fridge emergency page, plus' : 'We\'ll email you the page, plus') + ' the odd short note from Ben with tips for carers and offers for our paid kits and printed logbook (posted in Australia only). Unsubscribe any time.</p>' +
+      '<p class="fine">' + (app ? 'We\'ll email you when the app is ready. While you wait, we\'ll send our free fridge emergency page, plus' : 'We\'ll email you the page and a 30% off code for our kits, plus') + ' the odd short note from Ben with tips for carers and offers for our paid kits and printed logbook (posted in Australia only). Unsubscribe any time.</p>' +
       (showDirect ? direct : '') +
       '</form>';
     var sel = box.querySelector('select'); sel.value = guess();
